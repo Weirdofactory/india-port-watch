@@ -61,14 +61,14 @@ async function startAISStream(){
   if(!supabase||!authenticated)return;
   if(window.aisSocket && window.aisSocket.readyState===WebSocket.OPEN)return;
   const base=window.PORTWATCH_CONFIG.supabaseUrl.replace(/\/$/,"");
-  const health=await fetch(base+"/functions/v1/ais-stream").then(r=>r.json()).catch(()=>null);
+  const health=await fetch(base+"/functions/v1/ais-stream",{headers:{apikey:window.PORTWATCH_CONFIG.supabasePublishableKey}}).then(r=>r.json()).catch(()=>null);
   if(!health?.configured){
     $("data-mode").textContent="AIS KEY REQUIRED";
     $("data-caption").textContent="Add AISSTREAM_API_KEY in Supabase Function Secrets";
     document.querySelector(".live-pill").innerHTML="<i></i> WAITING FOR AISSTREAM KEY";
     return;
   }
-  const {data:{session}}=await supabase.auth.getSession();
+  const session=arguments.length?arguments[0]:(await supabase.auth.getSession()).data.session;
   if(!session?.access_token)return;
   const wsUrl=base.replace(/^https:/,"wss:").replace(/^http:/,"ws:")+"/functions/v1/ais-stream";
   const ws=new WebSocket(wsUrl,["ipw-v1","jwt-"+session.access_token]);
@@ -154,11 +154,11 @@ async function setupAuth(){
   const {data:{session}}=await supabase.auth.getSession();
   if(session){authenticated=true;$("auth-button").textContent="Sign out";await loadPortsFromDatabase();await startAISStream();}
   else {$("login-screen").classList.remove("hidden");}
-  supabase.auth.onAuthStateChange(async(_event,session)=>{
+  supabase.auth.onAuthStateChange((_event,session)=>{
     authenticated=!!session;
     $("auth-button").textContent=session?"Sign out":"Sign in";
-    if(session){$("login-screen").classList.add("hidden");await loadPortsFromDatabase();await startAISStream();}
-    else if(_event==="SIGNED_OUT"){$("login-screen").classList.remove("hidden");}
+    if(session){$("login-screen").classList.add("hidden");loadPortsFromDatabase();startAISStream(session);}
+    else if(_event==="SIGNED_OUT"){if(window.aisSocket)window.aisSocket.close();vessels=[];renderAll();$("login-screen").classList.remove("hidden");}
   });
 }
 async function loadPortsFromDatabase(){
