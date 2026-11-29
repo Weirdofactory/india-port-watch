@@ -1,0 +1,6 @@
+// Copy this file to config.js and fill in your separate Supabase project details.
+// Do not put a Supabase secret/service_role key here. The publishable key is designed for browser use.
+window.PORTWATCH_CONFIG = {
+  supabaseUrl: "https://YOUR_PROJECT_REF.supabase.co",
+  supabasePublishableKey: "sb_publishable_YOUR_KEY"
+};
