@@ -59,7 +59,7 @@ function renderAll(){renderMetrics();renderCoasts();renderWatchlist();renderPort
 function setDemo(){vessels=[];$("data-mode").textContent="AIS NOT CONNECTED";$("data-caption").textContent="No simulated vessels · Awaiting real AIS";document.querySelector(".live-pill").innerHTML="<i></i> AIS FEED NOT CONFIGURED";renderAll();}
 async function startAISStream(sessionOverride=null){
   if(!supabase||!authenticated)return;
-  if(window.aisSocket && window.aisSocket.readyState===WebSocket.OPEN)return;
+  if(window.aisSocket && (window.aisSocket.readyState===WebSocket.OPEN||window.aisSocket.readyState===WebSocket.CONNECTING))return;
   const base=window.PORTWATCH_CONFIG.supabaseUrl.replace(/\/$/,"");
   const health=await fetch(base+"/functions/v1/ais-stream",{headers:{apikey:window.PORTWATCH_CONFIG.supabasePublishableKey}}).then(r=>r.json()).catch(()=>null);
   if(!health?.configured){
@@ -165,7 +165,7 @@ async function loadPortsFromDatabase(){
   if(!supabase)return;
   const {data,error}=await supabase.from("ports").select("*").order("name");
   if(error){console.warn("Port query failed; retaining local seed.",error);$("data-caption").textContent="Database read failed · Showing local seed";return;}
-  if(data?.length){ports.splice(0,ports.length,...data.map(p=>({...p,lat:p.latitude??p.lat,lon:p.longitude??p.lon})));$("data-mode").textContent="DATABASE";$("data-caption").textContent="Supabase · Port master connected";document.querySelector(".live-pill").innerHTML="<i></i> PORT DATABASE CONNECTED";renderAll();}
+  if(data?.length){ports.splice(0,ports.length,...data.map(p=>({...p,lat:p.latitude??p.lat,lon:p.longitude??p.lon})));renderAll();}
 }
 $("port-search").addEventListener("input",renderPorts);
 $("coast-filter").addEventListener("change",renderPorts);
