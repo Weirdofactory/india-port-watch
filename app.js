@@ -22,24 +22,29 @@ function initMap(){
 }
 function renderMap(){
   if(!map||!vesselLayer)return; vesselLayer.clearLayers();
-  const colors={Container:"#4c9df0",Tanker:"#f2b45f","Bulk carrier":"#57c69b"};
-  vessels.forEach(v=>L.circleMarker([v.lat,v.lon],{radius:6,color:colors[v.type],fillColor:colors[v.type],fillOpacity:1,weight:1}).bindPopup(`<b>${v.name}</b><br>${v.type}<br>${v.status}<br>Destination: ${v.destination}<br><small>DEMO POSITION — not live AIS</small>`).addTo(vesselLayer));
-  $("map-count").textContent=`${vessels.length} simulated vessels displayed`;
+  const colors={Container:"#4c9df0",Tanker:"#f2b45f","Bulk carrier":"#57c69b",Other:"#8da4b8"};
+  vessels.forEach(v=>{
+    const marker=L.circleMarker([v.lat,v.lon],{radius:6,color:colors[v.type]||colors.Other,fillColor:colors[v.type]||colors.Other,fillOpacity:.95,weight:1});
+    marker.bindPopup(`<b>${v.name||"Unknown vessel"}</b><br>${v.type||"AIS vessel"}<br>MMSI: ${v.mmsi}<br>Status: ${v.status||"Unknown"}<br>Speed: ${Number.isFinite(v.speed)?v.speed.toFixed(1)+" kn":"—"}<br>Course: ${Number.isFinite(v.course)?v.course+"°":"—"}<br>Destination: ${v.destination||"Not broadcast"}<br><small>Live AIS · ${v.updatedAt?new Date(v.updatedAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}):"recent update"}</small>`);
+    marker.addTo(vesselLayer);
+  });
+  $("map-count").textContent=`${vessels.length} real AIS vessels in current feed`;
 }
 function renderMetrics(){
   $("m-vessels").textContent=fmt(vessels.length);
-  $("m-approaching").textContent=fmt(vessels.filter(v=>v.status==="Inbound").length);
-  $("m-anchorage").textContent=fmt(vessels.filter(v=>v.status==="Anchorage").length);
+  $("m-approaching").textContent=fmt(vessels.filter(v=>v.status==="Underway").length);
+  $("m-anchorage").textContent=fmt(vessels.filter(v=>v.status==="At anchor").length);
   $("m-ports").textContent=fmt(ports.length);
 }
 function renderCoasts(){
-  const counts=["West","East","Island"].map(c=>[c,vessels.filter(v=>ports.some(p=>p.name===v.destination&&p.coast===c)).length]);
+  const regions=[["Arabian Sea",v=>v.lon<77],["Bay of Bengal",v=>v.lon>=77],["Island waters",v=>v.lat<14&&v.lon>90]];
+  const counts=regions.map(([name,test])=>[name,vessels.filter(test).length]);
   const max=Math.max(...counts.map(x=>x[1]),1);
-  $("coast-bars").innerHTML=counts.map(([name,n])=>`<div><div class="bar-label"><span>${name} coast</span><b>${n} vessels</b></div><div class="bar-track"><div class="bar-fill" style="width:${n/max*100}%"></div></div></div>`).join("");
+  $("coast-bars").innerHTML=counts.map(([name,n])=>`<div><div class="bar-label"><span>${name}</span><b>${n} AIS vessels</b></div><div class="bar-track"><div class="bar-fill" style="width:${n/max*100}%"></div></div></div>`).join("");
 }
 function renderWatchlist(){
   const picks=["Chennai","Kattupalli","Mundra","Jawaharlal Nehru (Nhava Sheva)","Cochin"];
-  $("watchlist").innerHTML=picks.map(name=>{const p=ports.find(x=>x.name===name);const n=vessels.filter(v=>v.destination===name).length;return `<div class="watch-row"><div><b>${name}</b><small>${p?.state||""} · ${p?.coast||""} coast</small></div><span class="watch-count">${n} vessel${n===1?"":"s"}</span></div>`}).join("");
+  $("watchlist").innerHTML=picks.map(name=>{const p=ports.find(x=>x.name===name);const n=vessels.filter(v=>(v.destination||"").toUpperCase().includes(name.toUpperCase())).length;return `<div class="watch-row"><div><b>${name}</b><small>${p?.state||""} · ${p?.coast||""} coast</small></div><span class="watch-count">${n} reported destination${n===1?"":"s"}</span></div>`}).join("");
 }
 function renderPorts(){
   const q=$("port-search").value.toLowerCase(), coast=$("coast-filter").value;
@@ -48,10 +53,74 @@ function renderPorts(){
   $("port-count").textContent=`Showing ${filtered.length} of ${ports.length} seed entries`;
 }
 function renderVessels(){
-  $("vessel-rows").innerHTML=vessels.slice(0,10).map(v=>`<tr><td class="port-name">${v.name}<small style="display:block;color:#71899b;margin-top:3px">${v.imo}</small></td><td>${v.type}</td><td>${v.destination}</td><td>${v.eta}</td><td><span class="status ${v.status==="Inbound"?"inbound":v.status==="Anchorage"?"anchorage":"port"}">${v.status}</span></td></tr>`).join("");
+  $("vessel-rows").innerHTML=vessels.slice(0,30).map(v=>`<tr><td class="port-name">${v.name||"Unknown vessel"}<small style="display:block;color:#71899b;margin-top:3px">MMSI ${v.mmsi}</small></td><td>${v.type||"Unknown"}</td><td>${v.destination||"Not broadcast"}</td><td>${Number.isFinite(v.speed)?v.speed.toFixed(1)+" kn":"—"}</td><td><span class="status ${v.status==="Underway"?"inbound":v.status==="At anchor"?"anchorage":"port"}">${v.status||"Unknown"}</span></td></tr>`).join("")||'<tr><td colspan="5">No live AIS vessel reports received yet. Connect the AIS feed to display real vessels.</td></tr>';
 }
 function renderAll(){renderMetrics();renderCoasts();renderWatchlist();renderPorts();renderVessels();renderMap();$("updated-at").textContent=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});}
-function setDemo(){vessels=demoVessels();$("data-mode").textContent="DEMO DATA";$("data-caption").textContent="Simulated · Not live AIS";document.querySelector(".live-pill").innerHTML="<i></i> DEMO SIMULATION";renderAll();}
+function setDemo(){vessels=[];$("data-mode").textContent="AIS NOT CONNECTED";$("data-caption").textContent="No simulated vessels · Awaiting real AIS";document.querySelector(".live-pill").innerHTML="<i></i> AIS FEED NOT CONFIGURED";renderAll();}
+async function startAISStream(){
+  if(!supabase||!authenticated)return;
+  if(window.aisSocket && window.aisSocket.readyState===WebSocket.OPEN)return;
+  const base=window.PORTWATCH_CONFIG.supabaseUrl.replace(/\/$/,"");
+  const health=await fetch(base+"/functions/v1/ais-stream").then(r=>r.json()).catch(()=>null);
+  if(!health?.configured){
+    $("data-mode").textContent="AIS KEY REQUIRED";
+    $("data-caption").textContent="Add AISSTREAM_API_KEY in Supabase Function Secrets";
+    document.querySelector(".live-pill").innerHTML="<i></i> WAITING FOR AISSTREAM KEY";
+    return;
+  }
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session?.access_token)return;
+  const wsUrl=base.replace(/^https:/,"wss:").replace(/^http:/,"ws:")+"/functions/v1/ais-stream";
+  const ws=new WebSocket(wsUrl,["ipw-v1","jwt-"+session.access_token]);
+  window.aisSocket=ws;
+  $("data-mode").textContent="CONNECTING AIS";
+  $("data-caption").textContent="Connecting to AISStream · India region";
+  document.querySelector(".live-pill").innerHTML="<i></i> CONNECTING LIVE AIS";
+  ws.onmessage=(event)=>{
+    let packet;try{packet=JSON.parse(event.data);}catch{return;}
+    if(packet.kind==="status"){
+      if(packet.state==="connected"){
+        $("data-mode").textContent="LIVE AIS";
+        $("data-caption").textContent="AISStream · India coverage · live reports";
+        document.querySelector(".live-pill").innerHTML="<i></i> LIVE AIS STREAM";
+      } else if(packet.state==="error"||packet.state==="reconnect"){
+        $("data-caption").textContent=packet.message||"AIS connection interrupted";
+      }
+      return;
+    }
+    if(packet.kind==="provider_error"){
+      $("data-mode").textContent="AIS PROVIDER ERROR";
+      $("data-caption").textContent=packet.message;
+      return;
+    }
+    if(packet.kind!=="ais")return;
+    const env=packet.data||{}, type=env.MessageType||"";
+    const body=env.Message?.[type]||{};
+    const meta=env.MetaData||env.Metadata||{};
+    const mmsi=String(body.UserID||meta.MMSI||"");
+    const lat=Number(body.Latitude??meta.latitude??meta.Latitude);
+    const lon=Number(body.Longitude??meta.longitude??meta.Longitude);
+    if(!mmsi||!Number.isFinite(lat)||!Number.isFinite(lon)||lat<-90||lat>90||lon<-180||lon>180)return;
+    const rawType=Number(body.Type||0);
+    const shipType=rawType>=80&&rawType<=89?"Tanker":rawType>=70&&rawType<=79?"Container":rawType>=60&&rawType<=69?"Passenger":rawType>=30&&rawType<=39?"Fishing":"Other";
+    const nav=Number(body.NavigationalStatus);
+    const status=nav===1?"At anchor":nav===5?"Moored":nav===6?"Aground":nav===0?"Underway":"AIS status "+(Number.isFinite(nav)?nav:"unknown");
+    const previous=vessels.find(v=>v.mmsi===mmsi);
+    const vessel={mmsi,lat,lon,name:(meta.ShipName||body.Name||previous?.name||"").trim(),type:shipType,destination:(body.Destination||previous?.destination||"").trim(),speed:Number.isFinite(Number(body.Sog))?Number(body.Sog):previous?.speed,course:Number.isFinite(Number(body.Cog))?Number(body.Cog):previous?.course,status,updatedAt:meta.time_utc||new Date().toISOString()};
+    const index=vessels.findIndex(v=>v.mmsi===mmsi);
+    if(index>=0)vessels[index]=vessel;else vessels.push(vessel);
+    vessels=vessels.filter(v=>Date.now()-new Date(v.updatedAt).getTime()<30*60*1000).slice(-1500);
+    renderAll();
+    $("data-mode").textContent="LIVE AIS";
+    $("data-caption").textContent="AISStream · "+vessels.length+" vessels seen in last 30 min";
+    document.querySelector(".live-pill").innerHTML="<i></i> LIVE AIS STREAM";
+  };
+  ws.onerror=()=>{$("data-caption").textContent="AIS connection failed · retrying";};
+  ws.onclose=()=>{
+    if(window.aisSocket===ws)window.aisSocket=null;
+    if(authenticated)setTimeout(()=>startAISStream(),5000);
+  };
+}
 async function setupAuth(){
   if(DEMO){
     $("auth-button").textContent="Sign in / Connect database";
@@ -80,15 +149,15 @@ async function setupAuth(){
     submit.disabled=false;
     if(result.error){$("login-message").textContent=result.error.message;return;}
     if(mode==="signup"&&!result.data.session){$("login-message").textContent="Account created. Check your email to confirm, then return here and sign in.";return;}
-    if(result.data.session){authenticated=true;$("login-screen").classList.add("hidden");$("auth-button").textContent="Sign out";await loadPortsFromDatabase();}
+    if(result.data.session){authenticated=true;$("login-screen").classList.add("hidden");$("auth-button").textContent="Sign out";await loadPortsFromDatabase();await startAISStream();}
   });
   const {data:{session}}=await supabase.auth.getSession();
-  if(session){authenticated=true;$("auth-button").textContent="Sign out";await loadPortsFromDatabase();}
+  if(session){authenticated=true;$("auth-button").textContent="Sign out";await loadPortsFromDatabase();await startAISStream();}
   else {$("login-screen").classList.remove("hidden");}
   supabase.auth.onAuthStateChange(async(_event,session)=>{
     authenticated=!!session;
     $("auth-button").textContent=session?"Sign out":"Sign in";
-    if(session){$("login-screen").classList.add("hidden");await loadPortsFromDatabase();}
+    if(session){$("login-screen").classList.add("hidden");await loadPortsFromDatabase();await startAISStream();}
     else if(_event==="SIGNED_OUT"){$("login-screen").classList.remove("hidden");}
   });
 }
@@ -100,6 +169,6 @@ async function loadPortsFromDatabase(){
 }
 $("port-search").addEventListener("input",renderPorts);
 $("coast-filter").addEventListener("change",renderPorts);
-$("refresh").addEventListener("click",async()=>{if(authenticated)await loadPortsFromDatabase();else setDemo();});
+$("refresh").addEventListener("click",async()=>{if(authenticated){await loadPortsFromDatabase();if(window.aisSocket)window.aisSocket.close();else await startAISStream();}else setDemo();});
 $("menu-toggle").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
 initMap();setDemo();setupAuth().catch(err=>console.error(err));
