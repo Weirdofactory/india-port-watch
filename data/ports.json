@@ -1,0 +1,362 @@
+[
+  {
+    "code": "INMUN",
+    "name": "Mundra",
+    "state": "Gujarat",
+    "coast": "West",
+    "lat": 22.74,
+    "lon": 69.71,
+    "classification": "Non-major / private"
+  },
+  {
+    "code": "INKAN",
+    "name": "Kandla (Deendayal)",
+    "state": "Gujarat",
+    "coast": "West",
+    "lat": 23.03,
+    "lon": 70.22,
+    "classification": "Major"
+  },
+  {
+    "code": "INPIP",
+    "name": "Pipavav",
+    "state": "Gujarat",
+    "coast": "West",
+    "lat": 20.91,
+    "lon": 71.5,
+    "classification": "Non-major / private"
+  },
+  {
+    "code": "INHAZ",
+    "name": "Hazira",
+    "state": "Gujarat",
+    "coast": "West",
+    "lat": 21.1,
+    "lon": 72.63,
+    "classification": "Non-major / private"
+  },
+  {
+    "code": "INMUM",
+    "name": "Mumbai",
+    "state": "Maharashtra",
+    "coast": "West",
+    "lat": 18.94,
+    "lon": 72.84,
+    "classification": "Major"
+  },
+  {
+    "code": "INNSA",
+    "name": "Jawaharlal Nehru (Nhava Sheva)",
+    "state": "Maharashtra",
+    "coast": "West",
+    "lat": 18.95,
+    "lon": 72.95,
+    "classification": "Major"
+  },
+  {
+    "code": "INDIG",
+    "name": "Dighi",
+    "state": "Maharashtra",
+    "coast": "West",
+    "lat": 18.28,
+    "lon": 72.97,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INRED",
+    "name": "Redi",
+    "state": "Maharashtra",
+    "coast": "West",
+    "lat": 15.73,
+    "lon": 73.65,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INMOR",
+    "name": "Mormugao",
+    "state": "Goa",
+    "coast": "West",
+    "lat": 15.42,
+    "lon": 73.8,
+    "classification": "Major"
+  },
+  {
+    "code": "INNML",
+    "name": "New Mangalore",
+    "state": "Karnataka",
+    "coast": "West",
+    "lat": 12.95,
+    "lon": 74.8,
+    "classification": "Major"
+  },
+  {
+    "code": "INKAR",
+    "name": "Karwar",
+    "state": "Karnataka",
+    "coast": "West",
+    "lat": 14.81,
+    "lon": 74.12,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INKOC",
+    "name": "Cochin",
+    "state": "Kerala",
+    "coast": "West",
+    "lat": 9.97,
+    "lon": 76.27,
+    "classification": "Major"
+  },
+  {
+    "code": "INBEP",
+    "name": "Beypore",
+    "state": "Kerala",
+    "coast": "West",
+    "lat": 11.18,
+    "lon": 75.82,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INCOL",
+    "name": "Kollam",
+    "state": "Kerala",
+    "coast": "West",
+    "lat": 8.88,
+    "lon": 76.59,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INVIZ",
+    "name": "Vizhinjam",
+    "state": "Kerala",
+    "coast": "West",
+    "lat": 8.37,
+    "lon": 76.99,
+    "classification": "Non-major / transshipment"
+  },
+  {
+    "code": "INENR",
+    "name": "Kamarajar (Ennore)",
+    "state": "Tamil Nadu",
+    "coast": "East",
+    "lat": 13.23,
+    "lon": 80.33,
+    "classification": "Major"
+  },
+  {
+    "code": "INMAA",
+    "name": "Chennai",
+    "state": "Tamil Nadu",
+    "coast": "East",
+    "lat": 13.1,
+    "lon": 80.3,
+    "classification": "Major"
+  },
+  {
+    "code": "INKAT",
+    "name": "Kattupalli",
+    "state": "Tamil Nadu",
+    "coast": "East",
+    "lat": 13.3,
+    "lon": 80.34,
+    "classification": "Non-major / private"
+  },
+  {
+    "code": "INCUD",
+    "name": "Cuddalore",
+    "state": "Tamil Nadu",
+    "coast": "East",
+    "lat": 11.72,
+    "lon": 79.78,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INPON",
+    "name": "Pondicherry",
+    "state": "Puducherry",
+    "coast": "East",
+    "lat": 11.93,
+    "lon": 79.83,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INTHO",
+    "name": "Thiruchopuram",
+    "state": "Tamil Nadu",
+    "coast": "East",
+    "lat": 11.6,
+    "lon": 79.8,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INTUT",
+    "name": "V.O. Chidambaranar (Tuticorin)",
+    "state": "Tamil Nadu",
+    "coast": "East",
+    "lat": 8.76,
+    "lon": 78.16,
+    "classification": "Major"
+  },
+  {
+    "code": "INPAR",
+    "name": "Paradip",
+    "state": "Odisha",
+    "coast": "East",
+    "lat": 20.27,
+    "lon": 86.67,
+    "classification": "Major"
+  },
+  {
+    "code": "INDHA",
+    "name": "Dhamra",
+    "state": "Odisha",
+    "coast": "East",
+    "lat": 20.79,
+    "lon": 86.96,
+    "classification": "Non-major / private"
+  },
+  {
+    "code": "INGOP",
+    "name": "Gopalpur",
+    "state": "Odisha",
+    "coast": "East",
+    "lat": 19.27,
+    "lon": 84.96,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INVTZ",
+    "name": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "coast": "East",
+    "lat": 17.69,
+    "lon": 83.29,
+    "classification": "Major"
+  },
+  {
+    "code": "INKAK",
+    "name": "Kakinada",
+    "state": "Andhra Pradesh",
+    "coast": "East",
+    "lat": 16.95,
+    "lon": 82.25,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INKRI",
+    "name": "Krishnapatnam",
+    "state": "Andhra Pradesh",
+    "coast": "East",
+    "lat": 14.25,
+    "lon": 80.12,
+    "classification": "Non-major / private"
+  },
+  {
+    "code": "INGAN",
+    "name": "Gangavaram",
+    "state": "Andhra Pradesh",
+    "coast": "East",
+    "lat": 17.62,
+    "lon": 83.22,
+    "classification": "Non-major / private"
+  },
+  {
+    "code": "INMYP",
+    "name": "Machilipatnam",
+    "state": "Andhra Pradesh",
+    "coast": "East",
+    "lat": 16.18,
+    "lon": 81.14,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INMCH",
+    "name": "Mypadu / Nellore coast",
+    "state": "Andhra Pradesh",
+    "coast": "East",
+    "lat": 14.5,
+    "lon": 80.15,
+    "classification": "Non-major / proposed"
+  },
+  {
+    "code": "INHLD",
+    "name": "Haldia",
+    "state": "West Bengal",
+    "coast": "East",
+    "lat": 22.03,
+    "lon": 88.06,
+    "classification": "Major"
+  },
+  {
+    "code": "INCCU",
+    "name": "Kolkata",
+    "state": "West Bengal",
+    "coast": "East",
+    "lat": 22.54,
+    "lon": 88.31,
+    "classification": "Major"
+  },
+  {
+    "code": "INBKP",
+    "name": "Budge Budge",
+    "state": "West Bengal",
+    "coast": "East",
+    "lat": 22.48,
+    "lon": 88.18,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INSAU",
+    "name": "Sagar Island",
+    "state": "West Bengal",
+    "coast": "East",
+    "lat": 21.65,
+    "lon": 88.05,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INBLR",
+    "name": "Beypore / Calicut coast",
+    "state": "Kerala",
+    "coast": "West",
+    "lat": 11.18,
+    "lon": 75.82,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INAND",
+    "name": "Andaman & Nicobar (Port Blair)",
+    "state": "Andaman and Nicobar Islands",
+    "coast": "Island",
+    "lat": 11.67,
+    "lon": 92.75,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INCAR",
+    "name": "Car Nicobar",
+    "state": "Andaman and Nicobar Islands",
+    "coast": "Island",
+    "lat": 9.15,
+    "lon": 92.82,
+    "classification": "Non-major"
+  },
+  {
+    "code": "INLAK",
+    "name": "Kavaratti",
+    "state": "Lakshadweep",
+    "coast": "Island",
+    "lat": 10.57,
+    "lon": 72.64,
+    "classification": "Island port"
+  },
+  {
+    "code": "INMIN",
+    "name": "Minicoy",
+    "state": "Lakshadweep",
+    "coast": "Island",
+    "lat": 8.28,
+    "lon": 73.05,
+    "classification": "Island port"
+  }
+]
