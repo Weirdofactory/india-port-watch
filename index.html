@@ -44,19 +44,19 @@
       <header class="topbar">
         <button id="menu-toggle" class="icon-button">☰</button>
         <div><div class="crumb">INDIA / <b>PORT INTELLIGENCE</b></div><h1>National port overview</h1></div>
-        <div class="top-actions"><span class="live-pill"><i></i> DEMO SIMULATION</span><button id="refresh" class="secondary">↻ Refresh</button></div>
+        <div class="top-actions"><span class="live-pill"><i></i> AIS FEED NOT CONFIGURED</span><button id="refresh" class="secondary">↻ Refresh</button></div>
       </header>
       <section class="intro-row"><div><p class="muted">A unified view of maritime activity across India's coastline and island territories.</p></div><div class="updated">Last refreshed <b id="updated-at">just now</b></div></section>
       <section class="metrics">
-        <article class="metric"><div class="metric-head">VESSELS TRACKED <span>◉</span></div><strong id="m-vessels">—</strong><small>Demo AIS positions</small></article>
-        <article class="metric"><div class="metric-head">APPROACHING PORTS <span>↗</span></div><strong id="m-approaching">—</strong><small>Simulated inbound traffic</small></article>
-        <article class="metric"><div class="metric-head">AT ANCHORAGE <span>⚓</span></div><strong id="m-anchorage">—</strong><small>Waiting outside port limits</small></article>
+        <article class="metric"><div class="metric-head">AIS VESSELS SEEN <span>◉</span></div><strong id="m-vessels">0</strong><small>Real reports received in current session</small></article>
+        <article class="metric"><div class="metric-head">UNDERWAY <span>↗</span></div><strong id="m-approaching">0</strong><small>AIS navigation status reports</small></article>
+        <article class="metric"><div class="metric-head">AT ANCHOR <span>⚓</span></div><strong id="m-anchorage">0</strong><small>AIS navigation status reports</small></article>
         <article class="metric"><div class="metric-head">PORTS IN DIRECTORY <span>⌖</span></div><strong id="m-ports">—</strong><small>Seed registry · editable</small></article>
       </section>
       <section class="content-grid">
         <article class="panel map-panel" id="live-map">
-          <div class="panel-heading"><div><p class="eyebrow">NATIONAL AIS VIEW</p><h2>India vessel traffic map</h2></div><div class="legend"><span><i class="dot blue"></i> Container</span><span><i class="dot amber"></i> Tanker</span><span><i class="dot green"></i> Bulk</span></div></div>
-          <div id="map"></div><div class="map-foot"><span>Map: OpenStreetMap · Vessel points: simulated</span><span id="map-count">0 vessels displayed</span></div>
+          <div class="panel-heading"><div><p class="eyebrow">NATIONAL AIS VIEW</p><h2>India vessel traffic map</h2></div><div class="legend"><span><i class="dot blue"></i> Cargo</span><span><i class="dot amber"></i> Tanker</span><span><i class="dot green"></i> Passenger / other</span></div></div>
+          <div id="map"></div><div class="map-foot"><span>Map: OpenStreetMap · Vessel positions: AISStream · may be incomplete</span><span id="map-count">0 vessels displayed</span></div>
         </article>
         <article class="panel activity-panel">
           <div class="panel-heading"><div><p class="eyebrow">PORT PULSE</p><h2>Traffic by coast</h2></div><span class="subtle-tag">DEMO</span></div>
@@ -74,10 +74,10 @@
         <div class="table-footer"><span id="port-count">0 ports</span><span>Seed data · amend against authoritative port registers</span></div>
       </section>
       <section class="panel vessel-panel" id="vessel-feed">
-        <div class="panel-heading"><div><p class="eyebrow">VESSEL ACTIVITY</p><h2>Recent vessel movements</h2><p class="muted">Illustrative records only. No live vessel data is connected.</p></div><span class="subtle-tag">SIMULATED</span></div>
-        <div class="table-wrap"><table><thead><tr><th>VESSEL</th><th>TYPE</th><th>DESTINATION</th><th>ETA (IST)</th><th>STATUS</th></tr></thead><tbody id="vessel-rows"></tbody></table></div>
+        <div class="panel-heading"><div><p class="eyebrow">VESSEL ACTIVITY</p><h2>Recent vessel movements</h2><p class="muted">Live AIS reports only. Vessels appear when the connected AIS network receives transmissions in the India region.</p></div><span class="subtle-tag">SIMULATED</span></div>
+        <div class="table-wrap"><table><thead><tr><th>VESSEL</th><th>TYPE</th><th>DESTINATION</th><th>SPEED</th><th>STATUS</th></tr></thead><tbody id="vessel-rows"></tbody></table></div>
       </section>
-      <footer>INDIA PORT WATCH <span>Foundation build · Demo mode · Live AIS integration pending</span></footer>
+      <footer>INDIA PORT WATCH <span>Live AIS: AISStream · Coverage depends on receiving stations · Not for navigation</span></footer>
     </main>
   </div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
