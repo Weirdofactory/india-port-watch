@@ -1,0 +1,25 @@
+INDIA PORT WATCH — GITHUB PAGES UPLOAD
+
+1. Extract this ZIP.
+2. Open the extracted india-port-watch folder.
+3. In your GitHub repository Weirdofactory/india-port-watch, choose Add file > Upload files.
+4. Drag the CONTENTS of this folder into GitHub (not the parent folder).
+   You should see index.html, app.js, styles.css, config.js, data/, and supabase/ at repository root.
+5. Commit directly to main.
+6. In GitHub open Settings > Pages. Under Build and deployment, set Source to GitHub Actions.
+7. Open the Actions tab and wait for "Deploy India Port Watch to GitHub Pages" to finish successfully.
+8. Visit https://weirdofactory.github.io/india-port-watch/
+
+SUPABASE AUTH CONFIGURATION
+In Supabase > Authentication > URL Configuration:
+- Site URL: https://weirdofactory.github.io/india-port-watch/
+- Add this Redirect URL: https://weirdofactory.github.io/india-port-watch/**
+
+IMPORTANT
+- The website uses a browser-safe Supabase publishable key. Never publish a service-role key.
+- Port directory data is a starter register, not a complete official register.
+- Vessel dots, ETAs, counts and vessel activity are simulated, not live AIS.
+- Do not use simulated information for operational decisions.
+
+Supabase dashboard:
+https://supabase.com/dashboard/project/auwqymvcrzsdiujmgwvq
