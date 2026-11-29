@@ -57,7 +57,7 @@ function renderVessels(){
 }
 function renderAll(){renderMetrics();renderCoasts();renderWatchlist();renderPorts();renderVessels();renderMap();$("updated-at").textContent=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});}
 function setDemo(){vessels=[];$("data-mode").textContent="AIS NOT CONNECTED";$("data-caption").textContent="No simulated vessels · Awaiting real AIS";document.querySelector(".live-pill").innerHTML="<i></i> AIS FEED NOT CONFIGURED";renderAll();}
-async function startAISStream(){
+async function startAISStream(sessionOverride=null){
   if(!supabase||!authenticated)return;
   if(window.aisSocket && window.aisSocket.readyState===WebSocket.OPEN)return;
   const base=window.PORTWATCH_CONFIG.supabaseUrl.replace(/\/$/,"");
@@ -68,7 +68,7 @@ async function startAISStream(){
     document.querySelector(".live-pill").innerHTML="<i></i> WAITING FOR AISSTREAM KEY";
     return;
   }
-  const session=arguments.length?arguments[0]:(await supabase.auth.getSession()).data.session;
+  const session=sessionOverride||(await supabase.auth.getSession()).data.session;
   if(!session?.access_token)return;
   const wsUrl=base.replace(/^https:/,"wss:").replace(/^http:/,"ws:")+"/functions/v1/ais-stream";
   const ws=new WebSocket(wsUrl,["ipw-v1","jwt-"+session.access_token]);
